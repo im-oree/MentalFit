@@ -1,5 +1,5 @@
 import type { WorkoutSession } from '../types/workout'
-import {Calendar} from 'lucide-react'
+import {Calendar, Flame} from 'lucide-react'
 
 const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
 
@@ -36,7 +36,7 @@ export function StreakCalendar({ workouts }: { workouts: WorkoutSession[] }) {
       <div className="flex items-center justify-between mb-3">
         <p className="text-[11px] font-black uppercase tracking-[.18em] text-black flex items-center gap-2">This Week < Calendar size={20}/></p>
         {streak > 0 && (
-          <span className="text-[11px] font-black uppercase tracking-[.14em] text-accent-gold">{streak} day streak</span>
+          <span className="text-[11px] font-black uppercase tracking-[.14em] text-red-700 flex items-center">{streak} day streak < Flame fill='red'/></span>
         )}
       </div>
       <div className="flex justify-between">
