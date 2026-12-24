@@ -23,13 +23,16 @@ Onboarding should ask users for the following information in order:
 - A replica of github repo streak but for workout days because people would want something to brag about commitment and discipline and rest days can be counted as a present day for working out.
 
 ## 5. Weekly Routine Check 
-users will update us with a picture of thier current physique and current weight so as to make sure that they are keeping up progress with thier workouts.
+- users will update us with a picture of thier current physique and current weight so as to make sure that they are keeping up progress with thier workouts.
 
 ## 6. FOOD CALORIE TRACKING
-Users Would need to scan thier foods and check how many calories it contains and they have to do it each day . If they are serious about fitness tracking foods won't be an issue.
+- Users Would need to scan thier foods and check how many calories it contains and they have to do it each day . If they are serious about fitness tracking foods won't be an issue.
 
 ## 7. AI Coach Feature
-A coach given data on the users weight and Food data users can ask about certain things maybe a chnag in thier wokouts maybe its soo much strain on them
+- A coach given data on the users weight and Food data users can ask about certain things maybe a chnag in thier wokouts maybe its soo much strain on them
 
-## 6. SELF TRACKING / FEATURE 
-Some Users Already have a steady regimen that they follow but they want to be more organized about it so we can have a system where the user can input the excercise that they might have done that day the number of reps and sets and if its gym work the weight and number of reps & sets 
+## 8. SELF TRACKING / FEATURE 
+- Some Users Already have a steady regimen that they follow but they want to be more organized about it so we can have a system where the user can input the excercise that they might have done that day the number of reps and sets and if its gym work the weight and number of reps & sets 
+
+## 9. Reminders & Notifications
+- Daily Insporational reminders to Users to workout and excercise and try to improve themselves and maybe even a little personal roast for motivation and when users skip a day say that they are only harming themselves it realy hurts the soul.
