@@ -21,33 +21,32 @@ function Nav() {
         initial={{ y: 30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="pointer-events-auto w-[min(100vw-24px,398px)] rounded-[26px] border border-white/10 bg-dark-card/78 p-1.5 shadow-[0_18px_50px_rgba(0,0,0,.45)] backdrop-blur-2xl"
+        className="pointer-events-auto w-[min(100vw-24px,398px)] rounded-[24px] border border-white/70 bg-bone/90 p-1.5 shadow-[0_16px_45px_rgba(15,23,42,.18)] backdrop-blur-2xl"
         aria-label="Primary"
       >
-        <div className="grid h-[58px] grid-cols-4 gap-0.5">
+        <div className="grid h-[56px] grid-cols-4 gap-1">
           {tabs.map((tab, i) => {
             const active = i === activeIndex
             return (
               <NavLink
                 key={tab.to}
                 to={tab.to}
-                className="tap relative isolate flex min-w-0 flex-col items-center justify-center gap-[3px] rounded-[20px] px-0.5"
+                className="tap relative isolate flex min-w-0 flex-col items-center justify-center gap-1 rounded-[18px]"
               >
                 {active && (
                   <motion.span
                     layoutId="active-tab-pill"
-                    className="absolute inset-0 -z-10 rounded-[20px] bg-white/[0.22] shadow-[inset_0_1px_0_rgba(255,255,255,.25)]"
+                    className="absolute inset-0 -z-10 rounded-[18px] bg-dark shadow-[var(--shadow-soft)]"
                     transition={{ type: 'spring', stiffness: 430, damping: 34 }}
                   />
                 )}
                 <motion.span
-                  animate={{ y: active ? -1 : 0, scale: active ? 1.07 : 1 }}
-                  transition={{ type: 'spring', stiffness: 480, damping: 26 }}
-                  className={`text-white [&>svg]:h-[19px] [&>svg]:w-[19px] ${active ? 'opacity-100 drop-shadow-[0_1px_4px_rgba(0,0,0,.5)]' : 'opacity-70'}`}
+                  animate={{ scale: active ? 1.05 : 1 }}
+                  className={active ? 'text-white' : 'text-muted'}
                 >
-                  <tab.icon />
+                  <tab.icon className="h-[18px] w-[18px]" strokeWidth={active ? 2.4 : 2} />
                 </motion.span>
-                <span className={`max-w-full truncate text-[9.5px] font-black leading-none text-white ${active ? 'opacity-100' : 'opacity-55'}`}>
+                <span className={`text-[9px] font-black ${active ? 'text-white' : 'text-muted'}`}>
                   {tab.label}
                 </span>
               </NavLink>

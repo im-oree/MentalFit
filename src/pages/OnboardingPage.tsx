@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Activity } from 'lucide-react'
+import { ArrowRight, Activity, Check } from 'lucide-react'
 import { useStore } from '../data/store'
 import { DEFAULT_PROFILE, type FitnessGoal, type FitnessLevel } from '../types/user'
 import { Button } from '../components/ui/Button'
@@ -22,12 +23,6 @@ const LEVELS: { id: FitnessLevel; label: string; desc: string }[] = [
 ]
 
 const ease = [0.16, 1, 0.3, 1] as const
-const slide = {
-  initial: { opacity: 0, y: 24 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -12 },
-  transition: { duration: 0.45, ease },
-}
 
 export function OnboardingPage() {
   const { saveProfile } = useStore()
@@ -37,9 +32,9 @@ export function OnboardingPage() {
   const [goals, setGoals] = useState<FitnessGoal[]>([])
   const [level, setLevel] = useState<FitnessLevel>('beginner')
 
-  const next = () => setStep((s) => s + 1)
-  const toggleGoal = (g: FitnessGoal) =>
-    setGoals((prev) => (prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g]))
+  const next = () => setStep((current) => current + 1)
+  const toggleGoal = (goal: FitnessGoal) =>
+    setGoals((current) => current.includes(goal) ? current.filter((item) => item !== goal) : [...current, goal])
 
   const finish = async () => {
     await saveProfile({
@@ -55,114 +50,142 @@ export function OnboardingPage() {
 
   return (
     <Screen className="bg-paper">
-      <div className="flex flex-col h-full safe-top px-5 pb-8">
-        {/* Progress bar */}
-        <div className="flex gap-1.5 py-5">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className={`h-1 flex-1 rounded-full transition-all duration-500 ${i <= step ? 'bg-dark' : 'bg-ink/[0.08]'}`} />
+      <div className="flex h-full flex-col px-5 pb-8 safe-top">
+        <div className="flex gap-1.5 py-5" aria-label={`Step ${step + 1} of 5`}>
+          {[0, 1, 2, 3, 4].map((index) => (
+            <motion.div
+              key={index}
+              layout
+              className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-ink' : 'bg-ink/[0.08]'}`}
+              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+            />
           ))}
         </div>
 
         <AnimatePresence mode="wait">
           {step === 0 && (
-            <motion.div key="welcome" {...slide} className="flex-1 flex flex-col items-center justify-center gap-3">
-              <div className="mb-4 grid h-20 w-20 place-items-center rounded-[28%] bg-dark text-white">
-                <Activity className="h-10 w-10" />
+            <motion.div
+              key="welcome"
+              initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.45, ease }}
+              className="flex flex-1 flex-col items-center justify-center text-center"
+            >
+              <div className="mb-7 grid h-24 w-24 place-items-center rounded-[32px] bg-dark text-white shadow-[var(--shadow-lift)]">
+                <Activity className="h-10 w-10" strokeWidth={1.8} />
               </div>
-              <h1 className="text-[36px] font-black leading-[.92] tracking-[-0.065em] text-center">MentalFit</h1>
-              <p className="text-center text-[15px] font-semibold leading-relaxed text-muted max-w-[300px]">
-                AI-powered exercise tracking. Counts your reps, checks your form, stays on device.
+              <p className="mb-2 text-[11px] font-black uppercase tracking-[.18em] text-muted">AI exercise coach</p>
+              <h1 className="text-[46px] font-black leading-[.92] tracking-[-0.065em] text-ink">MentalFit</h1>
+              <p className="mt-5 max-w-[310px] text-[15px] font-semibold leading-relaxed text-muted">
+                Count reps, improve form, and build a consistent routine.
               </p>
-              <div className="mt-8">
-                <Button size="lg" shimmer rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>Get Started</Button>
-              </div>
+              <Button size="lg" className="mt-9" rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>
+                Get started
+              </Button>
             </motion.div>
           )}
 
           {step === 1 && (
-            <motion.div key="name" {...slide} className="flex-1 flex flex-col justify-center gap-5">
-              <p className="text-[11px] font-black uppercase tracking-[.18em] text-muted">Step 1</p>
-              <h2 className="text-[34px] font-black leading-none tracking-[-0.055em]">What's your name?</h2>
+            <Step title="What's your name?" eyebrow="Personalize" keyName="name">
               <input
                 autoFocus
                 value={name}
-                onChange={(e) => setName(e.target.value)}
-                onKeyDown={(e) => e.key === 'Enter' && next()}
+                onChange={(event) => setName(event.target.value)}
+                onKeyDown={(event) => event.key === 'Enter' && next()}
                 placeholder="Your name"
-                className="h-12 rounded-2xl border border-white/70 bg-white/85 px-4 text-base font-bold shadow-[var(--shadow-soft)] backdrop-blur-xl outline-none placeholder:text-muted"
+                className="h-14 w-full rounded-[18px] border border-ink/[0.06] bg-white/80 px-4 text-base font-black shadow-[var(--shadow-soft)] outline-none placeholder:text-muted"
               />
-              <div className="self-end mt-2">
-                <Button rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>Continue</Button>
-              </div>
-            </motion.div>
+              <StepFooter onContinue={next} />
+            </Step>
           )}
 
           {step === 2 && (
-            <motion.div key="goals" {...slide} className="flex-1 flex flex-col gap-3 pt-2">
-              <p className="text-[11px] font-black uppercase tracking-[.18em] text-muted">Step 2</p>
-              <h2 className="text-[34px] font-black leading-none tracking-[-0.055em]">Your goals</h2>
-              <p className="text-sm font-semibold text-muted">Select all that apply</p>
-              <div className="flex flex-col gap-2.5 mt-3">
-                {GOALS.map(({ id, label }) => (
-                  <button
-                    key={id}
-                    onClick={() => toggleGoal(id)}
-                    className={`tap text-left p-4 rounded-2xl font-black tracking-[-0.01em] transition-all ${
-                      goals.includes(id)
-                        ? 'bg-dark text-white shadow-[var(--shadow-lift)]'
-                        : 'glass-card'
-                    }`}
-                  >
-                    {label}
-                  </button>
-                ))}
+            <Step title="Choose your goals" eyebrow="Your focus">
+              <div className="grid gap-2.5">
+                {GOALS.map(({ id, label }) => {
+                  const selected = goals.includes(id)
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => toggleGoal(id)}
+                      className={`tap flex min-h-14 items-center justify-between rounded-[18px] px-4 text-left font-black ${selected ? 'bg-dark text-white' : 'border border-ink/[0.06] bg-white/75 text-ink'}`}
+                    >
+                      {label}
+                      {selected && <Check className="h-5 w-5" />}
+                    </button>
+                  )
+                })}
               </div>
-              <div className="mt-auto self-end pb-2">
-                <Button disabled={goals.length === 0} rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>Continue</Button>
-              </div>
-            </motion.div>
+              <StepFooter disabled={goals.length === 0} onContinue={next} />
+            </Step>
           )}
 
           {step === 3 && (
-            <motion.div key="level" {...slide} className="flex-1 flex flex-col gap-3 pt-2">
-              <p className="text-[11px] font-black uppercase tracking-[.18em] text-muted">Step 3</p>
-              <h2 className="text-[34px] font-black leading-none tracking-[-0.055em]">Fitness level</h2>
-              <div className="flex flex-col gap-2.5 mt-3">
-                {LEVELS.map(({ id, label, desc }) => (
-                  <button
-                    key={id}
-                    onClick={() => setLevel(id)}
-                    className={`tap text-left p-4 rounded-2xl transition-all ${
-                      level === id
-                        ? 'bg-dark text-white shadow-[var(--shadow-lift)]'
-                        : 'glass-card'
-                    }`}
-                  >
-                    <div className="font-black tracking-[-0.01em]">{label}</div>
-                    <div className={`text-sm font-semibold mt-0.5 ${level === id ? 'text-white/65' : 'text-muted'}`}>{desc}</div>
-                  </button>
-                ))}
+            <Step title="Fitness level" eyebrow="Experience">
+              <div className="grid gap-2.5">
+                {LEVELS.map(({ id, label, desc }) => {
+                  const selected = level === id
+                  return (
+                    <button
+                      key={id}
+                      onClick={() => setLevel(id)}
+                      className={`tap rounded-[18px] px-4 py-4 text-left ${selected ? 'bg-dark text-white' : 'border border-ink/[0.06] bg-white/75 text-ink'}`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-black">{label}</span>
+                        {selected && <Check className="h-5 w-5" />}
+                      </div>
+                      <p className={`mt-1 text-xs font-semibold ${selected ? 'text-white/55' : 'text-muted'}`}>{desc}</p>
+                    </button>
+                  )
+                })}
               </div>
-              <div className="mt-auto self-end pb-2">
-                <Button rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>Continue</Button>
-              </div>
-            </motion.div>
+              <StepFooter onContinue={next} />
+            </Step>
           )}
 
           {step === 4 && (
-            <motion.div key="camera" {...slide} className="flex-1 flex flex-col items-center justify-center gap-3">
-              <h2 className="text-[34px] font-black leading-none tracking-[-0.055em] text-center">Camera Access</h2>
-              <p className="text-center text-[15px] font-semibold leading-relaxed text-muted max-w-[300px]">
-                We use your camera to track exercises and count reps in real-time. Everything stays on your device.
+            <motion.div
+              key="camera"
+              initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease }}
+              className="flex flex-1 flex-col items-center justify-center text-center"
+            >
+              <div className="mb-6 aspect-square w-44 rounded-[36px] bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.9),rgba(241,239,232,.7)_45%,rgba(5,5,5,.08)_46%,rgba(5,5,5,.08)_100%)] shadow-[var(--shadow-lift)]" />
+              <h2 className="text-[34px] font-black tracking-[-0.055em] text-ink">Camera access</h2>
+              <p className="mt-3 max-w-[310px] text-sm font-semibold leading-relaxed text-muted">
+                Your camera tracks exercise form and reps. Processing stays on your device.
               </p>
-              <div className="mt-8">
-                <Button size="lg" shimmer rightIcon={<ArrowRight className="h-4 w-4" />} onClick={finish}>Let's Go</Button>
-              </div>
-              <button onClick={finish} className="mt-3 text-sm font-black text-muted">Skip for now</button>
+              <Button size="lg" className="mt-8" rightIcon={<ArrowRight className="h-4 w-4" />} onClick={finish}>
+                Let's go
+              </Button>
+              <button onClick={finish} className="mt-4 text-sm font-black text-muted">Skip for now</button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
     </Screen>
+  )
+}
+
+function Step({ title, eyebrow, keyName, children }: { title: string; eyebrow: string; keyName?: string; children: ReactNode }) {
+  return (
+    <motion.div
+      key={keyName}
+      initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
+      transition={{ duration: 0.45, ease }}
+      className="flex flex-1 flex-col justify-center"
+    >
+      <p className="mb-2 text-[11px] font-black uppercase tracking-[.18em] text-muted">{eyebrow}</p>
+      <h2 className="mb-7 text-[36px] font-black leading-[.98] tracking-[-0.055em] text-ink">{title}</h2>
+      {children}
+    </motion.div>
+  )
+}
+
+function StepFooter({ onContinue, disabled }: { onContinue: () => void; disabled?: boolean }) {
+  return (
+    <div className="mt-7 flex justify-end">
+      <Button disabled={disabled} rightIcon={<ArrowRight className="h-4 w-4" />} onClick={onContinue}>Continue</Button>
+    </div>
   )
 }

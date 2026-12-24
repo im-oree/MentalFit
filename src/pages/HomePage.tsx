@@ -1,13 +1,14 @@
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, ChevronRight, Zap } from 'lucide-react'
+import { ChevronRight, Dumbbell, Flame, Timer, ArrowRight } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { useStore } from '../data/store'
 import { Card } from '../components/ui/Card'
 import { Button } from '../components/ui/Button'
 import { SectionTitle } from '../components/ui/SectionTitle'
 import { EXERCISES } from '../data/exercises'
 import { StreakCalendar } from '../components/StreakCalendar'
-import { ExerciseCard } from '../components/ExerciseCard'
+import { ExerciseCard2 } from '../components/ExerciseCard2'
 import { TopBar } from '../components/layout/TopBar'
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -19,118 +20,93 @@ export function HomePage() {
   const todayStart = new Date()
   todayStart.setHours(0, 0, 0, 0)
   const todaysWorkouts = workouts.filter((w) => w.date >= todayStart.getTime())
-
   const todayReps = todaysWorkouts.reduce((sum, w) => sum + w.exercises.reduce((s, e) => s + e.reps, 0), 0)
   const todayMinutes = Math.round(todaysWorkouts.reduce((sum, w) => sum + w.totalDurationSec, 0) / 60)
   const todayCalories = todaysWorkouts.reduce((sum, w) => sum + w.caloriesEstimate, 0)
-
-  const totalWorkouts = workouts.length
   const quickStart = EXERCISES.filter((e) => e.trackingMode === 'reps').slice(0, 4)
 
   return (
     <>
-      <TopBar
-        title={profile?.name || 'Athlete'}
-        subtitle="Welcome back"
-      />
+      <TopBar title={profile?.name || 'Athlete'} subtitle="Welcome back" />
 
-      <section className="space-y-7 px-5 py-6">
-        {/* Today's stats — dark card with gold glow */}
+      <section className="space-y-7 px-5 pb-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease }}
+          transition={{ duration: 0.45, ease }}
         >
-          <motion.div
-            whileTap={{ scale: 0.985 }}
-            className="relative overflow-hidden rounded-[24px] bg-dark-card p-5 text-white shadow-[var(--shadow-lift)]"
-          >
-            <div className="absolute -right-10 -top-12 h-40 w-40 rounded-full bg-accent-gold-glow/15 blur-2xl" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 mb-3">
-                <p className="text-[11px] font-black uppercase tracking-[.18em] text-white/55 flex items-center gap-2">
-                  <Zap className="h-3.5 w-3.5" /> Today's Activity
-                </p>
-                <span className="ml-auto text-[10px] font-black uppercase tracking-[.14em] text-white/45">
-                  {totalWorkouts} total workouts
+          <Card className="overflow-hidden p-0">
+            <div className="px-5 pt-5">
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-black uppercase tracking-[.16em] text-muted">Today</p>
+                <span className="rounded-full bg-bone px-2.5 py-1 text-[10px] font-black text-muted">
+                  {workouts.length} sessions
                 </span>
               </div>
-              <div className="flex items-end justify-between gap-4">
-                <div>
-                  <span className="block text-[38px] font-black leading-none tracking-[-0.05em]">{todayReps}</span>
-                  <p className="mt-1 text-[11px] font-black uppercase tracking-[.14em] text-white/55">Reps</p>
-                </div>
-                <span className="pb-1.5 text-xl font-black text-white/25">·</span>
-                <div className="text-center">
-                  <span className="block text-[38px] font-black leading-none tracking-[-0.05em]">{todayMinutes}</span>
-                  <p className="mt-1 text-[11px] font-black uppercase tracking-[.14em] text-white/55">Min</p>
-                </div>
-                <span className="pb-1.5 text-xl font-black text-white/25">·</span>
-                <div className="text-right">
-                  <span className="block text-[38px] font-black leading-none tracking-[-0.05em]">{todayCalories}</span>
-                  <p className="mt-1 text-[11px] font-black uppercase tracking-[.14em] text-white/55">Cal</p>
-                </div>
+              <div className="grid grid-cols-3 divide-x divide-ink/[0.06] py-5">
+                <Metric icon={<Dumbbell />} value={todayReps} label="Reps" />
+                <Metric icon={<Timer />} value={todayMinutes} label="Minutes" />
+                <Metric icon={<Flame />} value={todayCalories} label="Calories" />
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-
-        {/* Streak */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.06, ease }}
-        >
-          <Card className="p-5">
-            <StreakCalendar workouts={workouts} />
+            <div className="border-t border-ink/[0.05] px-5 py-4">
+              <StreakCalendar workouts={workouts} />
+            </div>
           </Card>
         </motion.div>
 
-        {/* Quick start */}
         <div>
           <SectionTitle
             action={
               <button
-                className="flex items-center gap-0.5 text-sm font-black text-muted transition hover:text-ink"
+                className="flex items-center gap-0.5 text-xs font-black text-muted"
                 onClick={() => navigate('/workouts')}
               >
-                All exercises <ChevronRight className="h-4 w-4" />
+                View all <ChevronRight className="h-4 w-4" />
               </button>
             }
           >
             Quick start
           </SectionTitle>
-          <div className="grid gap-3">
+          <div className="flex gap-3 overflow-x-auto pb-1">
             {quickStart.map((e, i) => (
               <motion.div
                 key={e.id}
-                initial={{ opacity: 0, x: -10 }}
+                initial={{ opacity: 0, x: 12 }}
                 animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.06, duration: 0.3, ease }}
+                transition={{ delay: i * 0.055, duration: 0.35, ease }}
               >
-                <ExerciseCard exercise={e} />
+                <ExerciseCard2 exercise={e} />
               </motion.div>
             ))}
           </div>
         </div>
 
-        {/* Start run CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.2, ease }}
+          transition={{ duration: 0.45, delay: 0.12, ease }}
         >
           <Button
             fullWidth
             size="lg"
-            shimmer
             rightIcon={<ArrowRight className="h-4 w-4" />}
             onClick={() => navigate('/run')}
           >
-            Start a Run
+            Start a run
           </Button>
         </motion.div>
       </section>
     </>
+  )
+}
+
+function Metric({ icon, value, label }: { icon: ReactNode; value: number; label: string }) {
+  return (
+    <div className="flex flex-col items-center gap-1.5 px-2 text-center">
+      <span className="text-muted [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
+      <span className="text-[30px] font-black leading-none tracking-[-0.05em] text-ink">{value}</span>
+      <span className="text-[10px] font-black uppercase tracking-[.12em] text-muted">{label}</span>
+    </div>
   )
 }
