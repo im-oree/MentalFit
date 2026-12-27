@@ -2,18 +2,18 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Activity, Check, Sprout, TrendingUp, Trophy, type LucideIcon, Camera, ChevronLeft } from 'lucide-react'
+import { ArrowRight, Activity, Check, Sprout, TrendingUp, Trophy, type LucideIcon, Camera, ChevronLeft, Dumbbell, Accessibility, HeartPulse, Flame, Footprints } from 'lucide-react'
 import { useStore } from '../data/store'
 import { DEFAULT_PROFILE, type FitnessGoal, type FitnessLevel } from '../types/user'
 import { Button } from '../components/ui/Button'
 import { Screen } from '../components/layout/Screen'
 
-const GOALS: { id: FitnessGoal; label: string }[] = [
-  { id: 'strength', label: 'Build Strength' },
-  { id: 'flexibility', label: 'Improve Flexibility' },
-  { id: 'cardio', label: 'Boost Cardio' },
-  { id: 'weight_loss', label: 'Lose Weight' },
-  { id: 'general', label: 'Stay Active' },
+const GOALS: { id: FitnessGoal; label: string, icon: LucideIcon }[] = [
+  { id: 'strength', label: 'Build Strength' , icon: Dumbbell },
+  { id: 'flexibility', label: 'Improve Flexibility', icon: Accessibility},
+  { id: 'cardio', label: 'Boost Cardio', icon: HeartPulse },
+  { id: 'weight_loss', label: 'Lose Weight', icon: Flame },
+  { id: 'general', label: 'Stay Active', icon: Footprints },
 ]
 
 const LEVELS: { id: FitnessLevel; label: string; desc: string; icon: LucideIcon }[] = [
@@ -51,12 +51,10 @@ export function OnboardingPage() {
 
   return (
     <Screen className="bg-paper">
-      <div className="flex px-5 pt-5">
+      <div className="flex px-5 pt-5 justify-between items-centers">
         <button className="px-3 cursor-pointer" onClick={prev} disabled={step == 0}>< ChevronLeft/></button>
-      </div>
-      <div className="flex h-full flex-col px-5 pb-8 safe-top">
         <div className="w-full flex justify-center items-center">
-            <div className="flex items-center gap-2 py-5" aria-label={`Step ${step + 1} of 5`}>
+            <div className="flex items-center gap-2 pt-5 pb-1" aria-label={`Step ${step + 1} of 5`}>
               {[0, 1, 2, 3, 4].map((index) => (
                 <motion.div
                   key={index}
@@ -67,6 +65,9 @@ export function OnboardingPage() {
               ))}
           </div>
         </div>
+      </div>
+      <div className="flex h-full flex-col px-5 pb-2 safe-top">
+        
         
 
         <AnimatePresence mode="wait">
@@ -75,7 +76,7 @@ export function OnboardingPage() {
               key="welcome"
               initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.45, ease }}
-              className="flex flex-1 flex-col items-center justify-center text-center"
+              className="flex flex-1 flex-col items-center justify-start pt-30 text-center"
             >
               <div className="mb-7 grid h-24 w-24 place-items-center rounded-[32px] bg-dark text-white shadow-[var(--shadow-lift)]">
                 <Activity className="h-10 w-10" strokeWidth={1.8} />
@@ -108,15 +109,18 @@ export function OnboardingPage() {
           {step === 2 && (
             <Step title="Choose your goals" eyebrow="Your focus">
               <div className="grid gap-2.5">
-                {GOALS.map(({ id, label }) => {
+                {GOALS.map(({ id, label, icon: Icon }) => {
                   const selected = goals.includes(id)
                   return (
                     <button
                       key={id}
                       onClick={() => toggleGoal(id)}
-                      className={`tap flex min-h-14 items-center justify-between rounded-[18px] px-4 text-left font-black ${selected ? 'bg-dark text-white' : 'border border-ink/[0.06] bg-white/75 text-ink'}`}
+                      className={`tap flex min-h-14 items-center justify-between rounded-[18px] px-4 text-left font-black ${selected ? 'bg-dark text-white' : 'border border-ink/[0.06] bg-white/75 text-ink border border-zinc-200'}`}
                     >
-                      {label}
+                      <div className="flex gap-4">
+                        < Icon/>
+                        {label}
+                      </div>
                       {selected && <Check className="h-5 w-5" />}
                     </button>
                   )
@@ -162,7 +166,7 @@ export function OnboardingPage() {
               key="camera"
               initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
               transition={{ duration: 0.45, ease }}
-              className="flex flex-1 flex-col items-center justify-center text-center"
+              className="flex flex-1 flex-col items-center justify-start pt-6 text-center"
             >
               <div className="mb-6 aspect-square w-44 rounded-[36px] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,.9),rgba(241,239,232,.7)_45%,rgba(5,5,5,.08)_46%,rgba(5,5,5,.08)_100%)] shadow-[var(--shadow-lift)] flex items-center justify-center">< Camera size={40}/></div>
               <h2 className="text-[34px] font-black tracking-[-0.055em] text-ink">Camera access</h2>
@@ -187,7 +191,7 @@ function Step({ title, eyebrow, keyName, children }: { title: string; eyebrow: s
       key={keyName}
       initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
       transition={{ duration: 0.45, ease }}
-      className="flex flex-1 flex-col justify-center"
+      className="flex flex-1 flex-col justify-start pt-6"
     >
       <p className="mb-2 text-[11px] font-black uppercase tracking-[.18em] text-muted">{eyebrow}</p>
       <h2 className="mb-7 text-[36px] font-black leading-[.98] tracking-[-0.055em] text-ink">{title}</h2>
@@ -198,8 +202,8 @@ function Step({ title, eyebrow, keyName, children }: { title: string; eyebrow: s
 
 function StepFooter({ onContinue, disabled }: { onContinue: () => void; disabled?: boolean }) {
   return (
-    <div className="mt-7 w-full flex justify-end">
-      <Button disabled={disabled} rightIcon={<ArrowRight className="h-4 w-4" />} onClick={onContinue}>Continue</Button>
+    <div className="mt-7 flex w-full">
+      <Button fullWidth disabled={disabled} rightIcon={<ArrowRight className="h-4 w-4" />} onClick={onContinue} className='rounded-full'>Continue</Button>
     </div>
   )
 }
