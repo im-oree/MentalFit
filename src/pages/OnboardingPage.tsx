@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Activity, Check, Sprout, TrendingUp, Trophy, type LucideIcon, Icon } from 'lucide-react'
+import { ArrowRight, Activity, Check, Sprout, TrendingUp, Trophy, type LucideIcon, Camera, ChevronLeft } from 'lucide-react'
 import { useStore } from '../data/store'
 import { DEFAULT_PROFILE, type FitnessGoal, type FitnessLevel } from '../types/user'
 import { Button } from '../components/ui/Button'
@@ -33,6 +33,7 @@ export function OnboardingPage() {
   const [level, setLevel] = useState<FitnessLevel>('beginner')
 
   const next = () => setStep((current) => current + 1)
+  const prev = () => setStep((current) => current - 1)
   const toggleGoal = (goal: FitnessGoal) =>
     setGoals((current) => current.includes(goal) ? current.filter((item) => item !== goal) : [...current, goal])
 
@@ -50,6 +51,9 @@ export function OnboardingPage() {
 
   return (
     <Screen className="bg-paper">
+      <div className="flex px-5 pt-5">
+        <button className="px-3 cursor-pointer" onClick={prev} disabled={step == 0}>< ChevronLeft/></button>
+      </div>
       <div className="flex h-full flex-col px-5 pb-8 safe-top">
         <div className="w-full flex justify-center items-center">
             <div className="flex items-center gap-2 py-5" aria-label={`Step ${step + 1} of 5`}>
@@ -160,7 +164,7 @@ export function OnboardingPage() {
               transition={{ duration: 0.45, ease }}
               className="flex flex-1 flex-col items-center justify-center text-center"
             >
-              <div className="mb-6 aspect-square w-44 rounded-[36px] bg-[radial-gradient(circle_at_50%_45%,rgba(255,255,255,.9),rgba(241,239,232,.7)_45%,rgba(5,5,5,.08)_46%,rgba(5,5,5,.08)_100%)] shadow-[var(--shadow-lift)]" />
+              <div className="mb-6 aspect-square w-44 rounded-[36px] bg-[radial-gradient(circle_at_50%_50%,rgba(255,255,255,.9),rgba(241,239,232,.7)_45%,rgba(5,5,5,.08)_46%,rgba(5,5,5,.08)_100%)] shadow-[var(--shadow-lift)] flex items-center justify-center">< Camera size={40}/></div>
               <h2 className="text-[34px] font-black tracking-[-0.055em] text-ink">Camera access</h2>
               <p className="mt-3 max-w-[310px] text-sm font-semibold leading-relaxed text-muted">
                 Your camera tracks exercise form and reps. Processing stays on your device.
