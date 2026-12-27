@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Activity, Check } from 'lucide-react'
+import { ArrowRight, Activity, Check, Sprout, TrendingUp, Trophy, type LucideIcon, Icon } from 'lucide-react'
 import { useStore } from '../data/store'
 import { DEFAULT_PROFILE, type FitnessGoal, type FitnessLevel } from '../types/user'
 import { Button } from '../components/ui/Button'
@@ -16,10 +16,10 @@ const GOALS: { id: FitnessGoal; label: string }[] = [
   { id: 'general', label: 'Stay Active' },
 ]
 
-const LEVELS: { id: FitnessLevel; label: string; desc: string }[] = [
-  { id: 'beginner', label: 'Beginner', desc: 'Just getting started' },
-  { id: 'intermediate', label: 'Intermediate', desc: 'Regular exercise routine' },
-  { id: 'advanced', label: 'Advanced', desc: 'Experienced athlete' },
+const LEVELS: { id: FitnessLevel; label: string; desc: string; icon: LucideIcon }[] = [
+  { id: 'beginner', label: 'Beginner', desc: 'Just getting started', icon: Sprout },
+  { id: 'intermediate', label: 'Intermediate', desc: 'Regular exercise routine', icon: TrendingUp},
+  { id: 'advanced', label: 'Advanced', desc: 'Experienced athlete', icon: Trophy },
 ]
 
 const ease = [0.16, 1, 0.3, 1] as const
@@ -51,16 +51,19 @@ export function OnboardingPage() {
   return (
     <Screen className="bg-paper">
       <div className="flex h-full flex-col px-5 pb-8 safe-top">
-        <div className="flex gap-1.5 py-5" aria-label={`Step ${step + 1} of 5`}>
-          {[0, 1, 2, 3, 4].map((index) => (
-            <motion.div
-              key={index}
-              layout
-              className={`h-1 flex-1 rounded-full ${index <= step ? 'bg-ink' : 'bg-ink/[0.08]'}`}
-              transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-            />
-          ))}
+        <div className="w-full flex justify-center items-center">
+            <div className="flex items-center gap-2 py-5" aria-label={`Step ${step + 1} of 5`}>
+              {[0, 1, 2, 3, 4].map((index) => (
+                <motion.div
+                  key={index}
+                  layout
+                  className={`h-1.5 rounded-full ${index === step ? 'w-7 bg-ink' : 'w-1.5 bg-ink/[0.5]'}`}
+                  transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                />
+              ))}
+          </div>
         </div>
+        
 
         <AnimatePresence mode="wait">
           {step === 0 && (
@@ -78,7 +81,7 @@ export function OnboardingPage() {
               <p className="mt-5 max-w-[310px] text-[15px] font-semibold leading-relaxed text-muted">
                 Count reps, improve form, and build a consistent routine.
               </p>
-              <Button size="lg" className="mt-9" rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>
+              <Button size="lg" className="mt-9 rounded-full px-8" rightIcon={<ArrowRight className="h-4 w-4" />} onClick={next}>
                 Get started
               </Button>
             </motion.div>
@@ -122,7 +125,7 @@ export function OnboardingPage() {
           {step === 3 && (
             <Step title="Fitness level" eyebrow="Experience">
               <div className="grid gap-2.5">
-                {LEVELS.map(({ id, label, desc }) => {
+                {LEVELS.map(({ id, label, desc, icon: Icon }) => {
                   const selected = level === id
                   return (
                     <button
@@ -130,11 +133,18 @@ export function OnboardingPage() {
                       onClick={() => setLevel(id)}
                       className={`tap rounded-[18px] px-4 py-4 text-left ${selected ? 'bg-dark text-white' : 'border border-ink/[0.06] bg-white/75 text-ink'}`}
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex justify-between items-center">
+                      <div className="flex items-center gap-4">
+                        < Icon/>
+                        <div className="flex flex-col">
+                          <div className="flex flex-row items-center justify-between">
                         <span className="font-black">{label}</span>
-                        {selected && <Check className="h-5 w-5" />}
                       </div>
                       <p className={`mt-1 text-xs font-semibold ${selected ? 'text-white/55' : 'text-muted'}`}>{desc}</p>
+                        </div>
+                      </div>
+                        {selected && <Check className="h-5 w-5" />}
+                      </div>
                     </button>
                   )
                 })}
@@ -184,7 +194,7 @@ function Step({ title, eyebrow, keyName, children }: { title: string; eyebrow: s
 
 function StepFooter({ onContinue, disabled }: { onContinue: () => void; disabled?: boolean }) {
   return (
-    <div className="mt-7 flex justify-end">
+    <div className="mt-7 w-full flex justify-end">
       <Button disabled={disabled} rightIcon={<ArrowRight className="h-4 w-4" />} onClick={onContinue}>Continue</Button>
     </div>
   )
