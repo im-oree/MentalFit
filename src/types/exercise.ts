@@ -13,4 +13,5 @@ export interface Exercise {
   defaultTarget: number
   icon: string
   detectorId: string
+  image?: string
 }

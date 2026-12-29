@@ -12,6 +12,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 15,
     icon: 'ArrowDown',
     detectorId: 'pushup',
+    image: '/exercises/pushup.jpg',
   },
   {
     id: 'squat',
@@ -24,6 +25,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 20,
     icon: 'ArrowDownUp',
     detectorId: 'squat',
+    image: '/exercises/squat.jpg',
   },
   {
     id: 'lunge',
@@ -36,6 +38,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 20,
     icon: 'Footprints',
     detectorId: 'lunge',
+    image: '/exercises/lunge.jpg',
   },
   {
     id: 'jumping_jack',
@@ -48,6 +51,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 30,
     icon: 'Zap',
     detectorId: 'jumping_jack',
+    image: '/exercises/jumping_jack.jpg',
   },
   {
     id: 'high_knees',
@@ -60,6 +64,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 40,
     icon: 'TrendingUp',
     detectorId: 'high_knees',
+    image: '/exercises/high_knees.jpg',
   },
   {
     id: 'plank',
@@ -72,6 +77,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 60,
     icon: 'Minus',
     detectorId: 'plank',
+    image: '/exercises/plank.jpg',
   },
   {
     id: 'burpee',
@@ -84,6 +90,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 10,
     icon: 'Flame',
     detectorId: 'burpee',
+    image: '/exercises/burpee.jpg',
   },
   {
     id: 'running',
@@ -96,6 +103,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 1800,
     icon: 'MapPin',
     detectorId: 'gps',
+    image: '/exercises/running.jpg',
   },
   {
     id: 'walking',
@@ -108,6 +116,7 @@ export const EXERCISES: Exercise[] = [
     defaultTarget: 1800,
     icon: 'Navigation',
     detectorId: 'gps',
+    image: '/exercises/walking.jpg',
   },
 ]
 
